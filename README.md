@@ -5,6 +5,8 @@ Option C : Tower Defense abstrait
 
 **Réalisé par Enzo Camilo et Nicolas Boulloud.**
 
+Avec la contribution de Côme Bontems.
+
 ## Le principe du jeu
 
 Le but du jeu est de protéger l'hôtel de ville au centre de l'écran et de survivre le plus longtemps possible. Les ennemis arrivent de tous les côtés, par vagues de plus en plus difficiles.
@@ -31,11 +33,13 @@ Les différentes commandes sont expliquées dans un tutoriel au fur et à mesure
 
 ## Note d'intention
 
-L'idée était de faire un tower defense assez épuré, sans utiliser d'images ni de textures. Les formes et les couleurs permettent de reconnaître les éléments du jeu sans avoir besoin de lire des informations partout sur l'écran.
+Pour ce projet, on s'est principalement inspirés de deux jeux mobiles : Clash of Clans et The Tower.
 
-L'hôtel de ville est au centre, entouré d'un terrain sur lequel on peut placer les tours. Plus on l'améliore, plus sa forme change. La partie colorée à l'intérieur diminue en fonction de ses points de vie. Pour les tours, on part d'un triangle, puis on passe à un carré et enfin à un pentagone en les fusionnant.
+L'idée de la grille vient de Clash of Clans, où l'on peut placer ses bâtiments sur différentes cases. On a repris ce principe pour permettre au joueur de choisir où installer ses tours autour de l'hôtel de ville. La grille apparaît seulement en mode construction pour ne pas encombrer l'écran pendant la partie.
 
-Le fond sombre permet de mieux voir les ennemis et les projectiles, surtout quand il commence à y en avoir beaucoup. La grille n'apparaît qu'en mode construction pour ne pas encombrer l'écran pendant la partie.
+Pour le style graphique, on s'est inspirés de The Tower. On a gardé un fond sombre, des formes géométriques simples et des couleurs qui permettent de différencier les ennemis, les tours et les projectiles, même quand il y en a beaucoup à l'écran.
+
+Les formes servent aussi à montrer la progression dans le jeu. Les tours passent du triangle au carré, puis au pentagone lorsqu'on les fusionne. L'hôtel de ville change lui aussi de forme au fil des améliorations, et sa partie colorée diminue en fonction de ses points de vie.
 
 ## Notions de POO utilisées
 
