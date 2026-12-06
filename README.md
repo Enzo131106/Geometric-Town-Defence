@@ -3,50 +3,54 @@
 Projet de POO et d'art génératif — MMI 2A, semestre 3  
 Option C : Tower Defense abstrait
 
-**Auteurs :** Enzo131106 et UnsoberDriver (pseudos GitHub ; noms et prénoms à compléter avant le rendu).
+**Réalisé par Enzo Camilo et Nicolas Boulloud.**
 
-## Le jeu
+## Le principe du jeu
 
-Le but est de défendre l'hôtel de ville placé au centre de l'écran le plus longtemps possible. Des ennemis arrivent de tous les côtés par vagues. Chaque ennemi éliminé rapporte des pièces, qui permettent de construire des tourelles et d'améliorer l'hôtel de ville. Deux tours du même niveau peuvent être fusionnées pour obtenir une tour plus puissante.
+Le but du jeu est de protéger l'hôtel de ville au centre de l'écran et de survivre le plus longtemps possible. Les ennemis arrivent de tous les côtés, par vagues de plus en plus difficiles.
 
-Il y a trois types d'ennemis : les rouges sont classiques, les jaunes sont plus rapides et les violets sont plus lents mais plus résistants. Les vagues deviennent de plus en plus difficiles.
+En éliminant des ennemis, on gagne des pièces pour acheter des tours ou améliorer l'hôtel de ville. On peut aussi fusionner deux tours du même niveau pour en obtenir une plus puissante.
 
-## Lancement et commandes
+Il existe trois types d'ennemis : les rouges sont classiques, les jaunes sont plus rapides et les violets sont plus lents, mais ont plus de vie.
 
-Télécharger le projet en gardant le dossier `src`, puis ouvrir `index.html` dans un navigateur. Une connexion Internet est nécessaire pour charger Q5.js. Il est aussi possible de lancer le projet avec un serveur local (Live Server par exemple).
+## Comment jouer ?
+
+Pour lancer le jeu, il suffit de télécharger le projet et d'ouvrir le fichier `index.html` dans un navigateur. Il faut garder le dossier `src` avec les autres fichiers et avoir une connexion Internet pour charger Q5.js. On peut aussi utiliser Live Server.
 
 | Commande | Action |
 | --- | --- |
-| C | Passer du mode navigation au mode construction et inversement |
-| Clic gauche | Poser une tourelle sur une case libre en mode construction |
+| C | Activer ou quitter le mode construction |
+| Clic gauche | Placer une tour sur une case libre en mode construction |
 | Clic maintenu + glissement | Fusionner deux tours du même niveau en mode construction |
-| P | Mettre en pause ou reprendre la partie |
-| U | Améliorer l'hôtel de ville si le nombre de pièces est suffisant |
+| P | Mettre le jeu en pause ou reprendre la partie |
+| U | Améliorer l'hôtel de ville si on a assez de pièces |
 | Flèches gauche / droite | Ralentir ou accélérer le jeu (jusqu'à x5 à partir de la vague 5) |
-| R | Recommencer après un Game Over |
+| R | Rejouer après avoir perdu |
 
-Un tutoriel s'affiche au cours de la partie pour expliquer les différentes actions.
+Les différentes commandes sont expliquées dans un tutoriel au fur et à mesure de la partie.
 
 ## Note d'intention
 
-Le jeu utilise des formes géométriques simples plutôt que des images. Le fond sombre fait ressortir les couleurs des ennemis et des bâtiments. L'hôtel de ville est au centre pour que les attaques puissent arriver de tous les côtés. Sa forme évolue quand il passe au niveau supérieur et sa surface remplie représente ses points de vie.
+L'idée était de faire un tower defense assez épuré, sans utiliser d'images ni de textures. Les formes et les couleurs permettent de reconnaître les éléments du jeu sans avoir besoin de lire des informations partout sur l'écran.
 
-Les tourelles prennent la forme d'un triangle, d'un carré puis d'un pentagone selon leur niveau. Les trois types d'ennemis se distinguent par leur taille, leur couleur et leur vitesse. L'idée est de pouvoir comprendre rapidement ce qui se passe à l'écran, même quand plusieurs ennemis et projectiles sont présents en même temps. La grille apparaît uniquement en mode construction pour laisser le terrain plus lisible le reste du temps.
+L'hôtel de ville est au centre, entouré d'un terrain sur lequel on peut placer les tours. Plus on l'améliore, plus sa forme change. La partie colorée à l'intérieur diminue en fonction de ses points de vie. Pour les tours, on part d'un triangle, puis on passe à un carré et enfin à un pentagone en les fusionnant.
 
-## Bilan de conformité POO
+Le fond sombre permet de mieux voir les ennemis et les projectiles, surtout quand il commence à y en avoir beaucoup. La grille n'apparaît qu'en mode construction pour ne pas encombrer l'écran pendant la partie.
 
-- **Classes et instanciation :** dix classes sont réparties dans le dossier `src`. L'hôtel de ville, les pièces et les vagues sont instanciés dans [sketch.js, ligne 83](sketch.js#L83). Les tourelles sont créées avec leurs coordonnées dans [sketch.js, ligne 541](sketch.js#L541) et les ennemis avec le numéro de vague dans [src/Wave.js, ligne 26](src/Wave.js#L26).
-- **Encapsulation :** les PV de l'hôtel de ville sont privés (`#pv`, [src/Townhall.js, ligne 2](src/Townhall.js#L2)) et accessibles en lecture avec le getter `hp` ([src/Townhall.js, ligne 21](src/Townhall.js#L21)). La méthode `damage()` refuse les valeurs invalides et limite les PV à zéro ([src/Townhall.js, ligne 115](src/Townhall.js#L115)). Les ennemis utilisent aussi `#pv` et `takeDamage()` ([src/Enemy.js, ligne 2](src/Enemy.js#L2), [src/Enemy.js, ligne 63](src/Enemy.js#L63)). Les PV maximum de l'hôtel de ville sont également privés.
-- **Héritage :** `Entity` est la classe mère ([src/Entity.js, ligne 1](src/Entity.js#L1)). `Defender` hérite d'`Entity` et partage la logique de tir entre `Townhall` et `Tower` ([src/Defender.js, ligne 2](src/Defender.js#L2), [src/Townhall.js, ligne 1](src/Townhall.js#L1), [src/Tower.js, ligne 1](src/Tower.js#L1)). `FastEnemy` et `SlowEnemy` héritent d'`Enemy` et utilisent `super()` avec des paramètres différents ([src/FastEnemy.js, ligne 4](src/FastEnemy.js#L4), [src/SlowEnemy.js, ligne 4](src/SlowEnemy.js#L4)).
-- **Polymorphisme :** une seule liste, `entities`, stocke les bâtiments, les ennemis et les projectiles ([sketch.js, ligne 10](sketch.js#L10)). Le sketch les affiche avec une boucle commune ([sketch.js, ligne 316](sketch.js#L316)) et met chacun à jour avec sa propre méthode `update()` ([sketch.js, ligne 432](sketch.js#L432)). Les filtres servent uniquement à retrouver certains objets, sans conserver de deuxième population.
-- **Nettoyage mémoire :** les objets éliminés ou hors de portée sont marqués `removed` ([src/Enemy.js, ligne 66](src/Enemy.js#L66), [src/Bullet.js, ligne 18](src/Bullet.js#L18)). La fonction `cleanEntities()` les retire du tableau avec `splice()` en partant de la fin ([sketch.js, ligne 440](sketch.js#L440)). La fusion et le redémarrage suppriment aussi les objets devenus inutiles.
-- **FSM :** `gameState` gère quatre états : playing, tutorial, paused et gameover ([sketch.js, ligne 17](sketch.js#L17)). Le mode construction/navigation est indépendant. Les transitions se font dans les interactions clavier ([sketch.js, ligne 458](sketch.js#L458)), la fonction de dessin ([sketch.js, ligne 271](sketch.js#L271)) et la méthode de dégâts de l'hôtel de ville ([src/Townhall.js, ligne 121](src/Townhall.js#L121)).
-- **Modularité :** chaque classe a son propre fichier JavaScript dans `src`. `sketch.js` gère l'initialisation, les interactions, l'affichage global et la boucle du jeu. `index.html` charge les classes dans le bon ordre.
+## Notions de POO utilisées
+
+- **Classes et instanciation :** il y a dix classes dans le dossier `src`. L'hôtel de ville, les pièces et les vagues sont créés au démarrage ([sketch.js, ligne 83](sketch.js#L83)). Chaque tour reçoit ses coordonnées à sa création ([sketch.js, ligne 541](sketch.js#L541)) et les caractéristiques des ennemis dépendent de la vague ([src/Wave.js, ligne 26](src/Wave.js#L26)).
+- **Encapsulation :** les points de vie de l'hôtel de ville sont stockés dans `#pv` ([src/Townhall.js, ligne 2](src/Townhall.js#L2)). Le getter `hp` permet de les lire sans les modifier directement ([src/Townhall.js, ligne 21](src/Townhall.js#L21)). La méthode `damage()` vérifie que les dégâts sont valides et empêche les PV de passer sous zéro ([src/Townhall.js, ligne 115](src/Townhall.js#L115)). Le principe est le même pour les ennemis avec `#pv` et `takeDamage()` ([src/Enemy.js, ligne 2](src/Enemy.js#L2), [src/Enemy.js, ligne 63](src/Enemy.js#L63)). Les PV maximum de l'hôtel de ville sont aussi privés.
+- **Héritage :** les bâtiments, les ennemis et les projectiles héritent de la classe `Entity` ([src/Entity.js, ligne 1](src/Entity.js#L1)). `Defender` hérite de cette classe et regroupe le système de tir utilisé par `Townhall` et `Tower`, ce qui évite de répéter le même code ([src/Defender.js, ligne 2](src/Defender.js#L2), [src/Townhall.js, ligne 1](src/Townhall.js#L1), [src/Tower.js, ligne 1](src/Tower.js#L1)). Les classes `FastEnemy` et `SlowEnemy` reprennent le fonctionnement d'`Enemy` mais changent ses caractéristiques grâce à `super()` ([src/FastEnemy.js, ligne 4](src/FastEnemy.js#L4), [src/SlowEnemy.js, ligne 4](src/SlowEnemy.js#L4)).
+- **Polymorphisme :** les tours, l'hôtel de ville, les ennemis et les projectiles sont regroupés dans un seul tableau, `entities` ([sketch.js, ligne 10](sketch.js#L10)). Une boucle appelle la méthode `display()` de chaque objet ([sketch.js, ligne 316](sketch.js#L316)) et une autre appelle sa méthode `update()` ([sketch.js, ligne 432](sketch.js#L432)). Chaque objet réagit donc à sa façon.
+- **Nettoyage de la mémoire :** quand un ennemi meurt ou qu'un projectile doit disparaître, il est marqué avec `removed` ([src/Enemy.js, ligne 66](src/Enemy.js#L66), [src/Bullet.js, ligne 18](src/Bullet.js#L18)). La fonction `cleanEntities()` enlève ces objets du tableau avec `splice()` en le parcourant à l'envers pour ne pas en oublier ([sketch.js, ligne 440](sketch.js#L440)). Lors d'une fusion, la tour utilisée pour améliorer l'autre est aussi supprimée de cette manière.
+- **FSM (gestion des états) :** la variable `gameState` permet de savoir si le jeu est en cours, en tutoriel, en pause ou terminé ([sketch.js, ligne 17](sketch.js#L17)). Les changements d'état se font notamment dans `keyPressed()` ([sketch.js, ligne 458](sketch.js#L458)), dans `draw()` ([sketch.js, ligne 271](sketch.js#L271)) et lorsque l'hôtel de ville perd tous ses PV ([src/Townhall.js, ligne 121](src/Townhall.js#L121)). Le mode construction est géré séparément.
+- **Organisation :** chaque classe est dans son propre fichier dans le dossier `src`. Le fichier `sketch.js` sert à lancer le jeu et à gérer les interactions et les différentes boucles.
 
 ## Organisation des fichiers
 
-- `index.html` : page et chargement des scripts.
-- `style.css` : affichage du canvas.
+- `index.html` : page du jeu et chargement des scripts.
+- `style.css` : mise en page du canvas.
 - `sketch.js` : fonctionnement général du jeu.
-- `src/` : classes du jeu.
+- `src/` : toutes les classes.
 
