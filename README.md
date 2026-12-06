@@ -3,9 +3,7 @@
 Projet de POO et d'art génératif — MMI 2A, semestre 3  
 Option C : Tower Defense abstrait
 
-**Réalisé par Enzo Camilo et Nicolas Boulloud.**
-
-Avec la contribution de Côme Bontems.
+**Réalisé par Enzo Camilo, Nicolas Boulloud et Côme Bontems.**
 
 ## Le principe du jeu
 
