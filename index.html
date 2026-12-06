@@ -2,18 +2,24 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Geometric Town Defence</title>
-
   <link rel="stylesheet" href="./style.css">
-
   <script src="https://q5js.org/q5.js"></script>
 
-  <script src="./Geometric-Town-Defence.JS" defer></script>
+  <!-- Les classes parentes doivent être chargées avant leurs filles. -->
+  <script src="./src/Entity.js" defer></script>
+  <script src="./src/Defender.js" defer></script>
+  <script src="./src/Townhall.js" defer></script>
+  <script src="./src/Tower.js" defer></script>
+  <script src="./src/Enemy.js" defer></script>
+  <script src="./src/FastEnemy.js" defer></script>
+  <script src="./src/SlowEnemy.js" defer></script>
+  <script src="./src/Wave.js" defer></script>
+  <script src="./src/Bullet.js" defer></script>
+  <script src="./src/Coins.js" defer></script>
+  <script src="./sketch.js" defer></script>
 </head>
-
 <body>
   <main id="game"></main>
 </body>
