@@ -59,4 +59,5 @@ Les formes servent aussi à montrer la progression dans le jeu. Les tours passen
 ## Utilisation de l'IA
 
 L'intelligence artificielle à été utilisé dans le cadre du projet uniquement pour corriger des erreurs de code.
+
 Aucune ligne de code n'a été créer par des intelligences artificielle générative.
