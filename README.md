@@ -61,3 +61,8 @@ Les formes servent aussi à montrer la progression dans le jeu. Les tours passen
 L'intelligence artificielle à été utilisé dans le cadre du projet uniquement pour corriger des erreurs de code.
 
 Aucune ligne de code n'a été créer par des intelligences artificielle générative.
+
+## Droits et licences
+
+Tous droits réservés aux titulaires respectifs des droits sur le projet.
+Le dépôt est accessible pour la consultation et l'apprentissage, mais il n'est pas sous licence open source. Les conditions de réutilisation figurent dans le fichier [LICENSE](LICENSE). Les bibliothèques et ressources tierces conservent leurs propres licences.
