@@ -60,8 +60,6 @@ Les formes servent aussi à montrer la progression dans le jeu. Les tours passen
 
 L'IA nous a aidés à corriger des erreurs, à comprendre l'héritage, à travailler sur certains calculs mathématiques et sur le redimensionnement de la fenêtre. Les commentaires ont aussi été relus et complétés avec son aide.
 
-Ce travail sur les commentaires n'a pas modifié le code exécutable du jeu.
-
 ## Droits et licences
 
 Tous droits réservés aux titulaires respectifs des droits sur le projet.
