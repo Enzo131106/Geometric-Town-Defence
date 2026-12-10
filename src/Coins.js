@@ -1,3 +1,4 @@
+// Gestion des pièces gagnées et dépensées pendant la partie.
 class Coins {
   constructor() {
     this.amount = 0
@@ -7,6 +8,7 @@ class Coins {
     if (Number.isFinite(value) && value > 0) this.amount += value
   }
 
+  // On refuse l'achat si le joueur n'a pas assez de pièces.
   spend(value) {
     if (!Number.isFinite(value) || value <= 0 || value > this.amount) return false
 

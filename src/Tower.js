@@ -1,3 +1,4 @@
+// On récupère le système de tir de Defender.
 class Tower extends Defender {
   constructor(x, y) {
     super(x, y, CELL - 15, "#f1c40f")
@@ -6,6 +7,7 @@ class Tower extends Defender {
     this.applyStats()
   }
 
+  // Les stats de la tour changent selon son niveau.
   applyStats() {
     if (this.level === 1) {
       this.range = 200
@@ -22,6 +24,7 @@ class Tower extends Defender {
     }
   }
 
+  // Après une fusion, on augmente le niveau de la tour restante.
   upgrade() {
     if (this.level >= 3) return
     this.level++
@@ -32,6 +35,7 @@ class Tower extends Defender {
     this.shoot()
   }
 
+  // La forme permet de reconnaître le niveau de la tour.
   display() {
     q5.noFill()
     q5.stroke(this.color)

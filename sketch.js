@@ -6,16 +6,17 @@ const TOWNHALL_MAX_LEVEL = 5
 const TOWNHALL_UPGRADE_COST = [3000, 10000, 10000, 50000, 100000]
 const TOWNHALL_REGEN_TICKS = [0, 180, 120, 90, 60, 30]
 
-// Toutes les entités du jeu sont stockées au même endroit.
+// Tous les objets du terrain sont dans ce tableau.
 const entities = []
 
 let coins
 let townhall
 let waves
 
-// États du jeu : playing, tutorial, paused et gameover.
+// Les 4 états du jeu : partie, tutoriel, pause et fin de partie.
 let gameState = "playing"
 let gameMode = "navigation"
+// Le tick avance uniquement quand le jeu est en cours.
 let tick = 0
 let speed = 1
 let towersBought = 0
@@ -36,6 +37,7 @@ q5.setup = function () {
   restartGame()
 }
 
+// On cherche le centre d'une case proche du milieu de l'écran.
 function centerCell(length) {
   const cells = Math.floor(length / CELL)
   if (cells === 0) return length / 2
@@ -74,6 +76,7 @@ function displayGameOver() {
   q5.text("Appuyez sur R pour rejouer", q5.width / 2, q5.height * 0.58)
 }
 
+// On remet tout à zéro pour commencer une nouvelle partie.
 function restartGame() {
   entities.length = 0
   tick = 0
@@ -132,6 +135,7 @@ function tutorialBox(message, maxWidth, yFactor = 0.22) {
   }
 }
 
+// On affiche la tour sous la souris sans changer sa vraie position.
 function drawTowerAt(t, x, y) {
   const oldX = t.x
   const oldY = t.y
@@ -256,6 +260,7 @@ function displayUpgradeMessage() {
   }
 }
 
+// On fusionne deux tours du même niveau, sauf si elles sont déjà au niveau 3.
 function findMergeTarget() {
   if (!draggingTower) return null
 
@@ -274,7 +279,7 @@ q5.draw = function () {
     return
   }
 
-  // La FSM évite de lancer deux tutoriels ou pauses en même temps.
+  // On lance les tutoriels seulement si la partie est en cours.
   if (gameState === "playing") {
     if (!tutorialShown && coins.amount >= nextTowerPrice()) {
       tutorialShown = true
@@ -294,6 +299,7 @@ q5.draw = function () {
   }
 
   if (gameState === "playing") {
+    // On accélère le jeu en faisant plusieurs mises à jour par image.
     for (let i = 0; i < speed; i++) {
       updateGame()
 
@@ -311,7 +317,7 @@ q5.draw = function () {
   }
 
   waves.display()
-  // Même méthode pour les bâtiments, les ennemis et les projectiles.
+  // Chaque objet utilise sa propre méthode d'affichage.
   for (const entity of entities) {
     if (!entity.removed && entity !== draggingTower) entity.display()
   }
@@ -354,6 +360,7 @@ function displaySpeed() {
   q5.text(`${speed}x`, q5.width - 20, 55)
 }
 
+// Le prix augmente à chaque achat et baisse avec les améliorations de l'hôtel de ville.
 function nextTowerPrice() {
   const price = 25 * Math.pow(1.5, towersBought)
 
@@ -427,28 +434,31 @@ function updateGame() {
   tick++
   waves.update()
 
-  // Polymorphisme : chaque objet applique sa propre méthode update().
+  // Chaque type d'objet a sa propre méthode update().
   for (const entity of entities) {
     if (!entity.removed) entity.update()
     if (gameState === "gameover") break
   }
 
-  // On parcourt le tableau à l'envers pour ne pas sauter d'objet.
+  // On nettoie le tableau après avoir mis les objets à jour.
   cleanEntities()
 }
 
+// On part de la fin pour ne pas sauter d'objet après une suppression.
 function cleanEntities() {
   for (let i = entities.length - 1; i >= 0; i--) {
     if (entities[i].removed) entities.splice(i, 1)
   }
 }
 
+// L'IA nous a aidés à gérer le redimensionnement de la fenêtre.
 q5.windowResized = function () {
   const oldX = townhall.x
   const oldY = townhall.y
 
   q5.resizeCanvas(q5.windowWidth, q5.windowHeight)
 
+  // On calcule le décalage pour recentrer les objets avec l'hôtel de ville.
   const dx = centerCell(q5.width) - oldX
   const dy = centerCell(q5.height) - oldY
 
@@ -460,7 +470,7 @@ q5.keyPressed = function () {
   const right = q5.keyCode === 39 || q5.key === "ArrowRight"
   const left = q5.keyCode === 37 || q5.key === "ArrowLeft"
 
-  // Les actions possibles dépendent de l’état courant.
+  // Les touches disponibles changent selon l'état du jeu.
   if (gameState === "gameover") {
     if (key === "r") restartGame()
     return
@@ -524,13 +534,15 @@ q5.mousePressed = function () {
 
   if (gameState === "tutorial" && tutorialStep !== "place") return
 
+  // On récupère le centre de la case sur laquelle on clique.
   const x = Math.floor(q5.mouseX / CELL) * CELL + CELL / 2
   const y = Math.floor(q5.mouseY / CELL) * CELL + CELL / 2
 
-  // Une tour doit tenir dans une case entière du canvas.
+  // On évite de placer une tour dans une case coupée par le bord.
   if (x - CELL / 2 < 0 || x + CELL / 2 > q5.width ||
       y - CELL / 2 < 0 || y + CELL / 2 > q5.height) return
 
+  // On vérifie que la case est libre avant de payer la tour.
   if (x === townhall.x && y === townhall.y) return
   if (towers.some(t => t.x === x && t.y === y)) return
 
@@ -555,6 +567,7 @@ q5.mouseReleased = function () {
 
   const target = findMergeTarget()
 
+  // On améliore une tour et on supprime celle qui a servi à la fusion.
   if (target) {
     target.upgrade()
     draggingTower.removed = true

@@ -1,3 +1,4 @@
+// Gestion de l'apparition des ennemis et du passage à la vague suivante.
 class Wave {
   constructor() {
     this.number = 1
@@ -12,13 +13,14 @@ class Wave {
       if (tick - this.spawnTimer >= 60) {
         let amount = 1
 
+        // Parfois les ennemis arrivent en petit groupe.
         if (q5.random() < 0.25) {
           amount = Math.floor(q5.random(3, 6))
         }
 
         amount = Math.min(amount, this.toSpawn)
 
-        // À partir de la vague 2, le type d'ennemi est tiré au hasard.
+        // Dès la vague 2, on choisit le type d'ennemi au hasard.
         for (let i = 0; i < amount; i++) {
           const type = this.number === 1 ? 0 : q5.random()
 
@@ -35,6 +37,7 @@ class Wave {
         this.spawnTimer = tick
       }
     } else if (!entities.some(e => e instanceof Enemy && !e.removed)) {
+      // Une fois tous les ennemis éliminés, on lance le délai entre deux vagues.
       if (!this.waiting) {
         this.waiting = true
         this.waitTimer = tick
@@ -43,6 +46,7 @@ class Wave {
       if (tick - this.waitTimer >= 300) {
         this.number++
 
+        // Le nombre d'ennemis augmente plus vite après la vague 5.
         if (this.number <= 5) {
           this.toSpawn = 1 + (this.number - 1) * 2
         } else {

@@ -7,6 +7,7 @@ class Bullet extends Entity {
     this.range = 200
     this.power = 20
 
+    // Calcul de la direction du tir au départ (aide de l'IA).
     const distance = Math.hypot(target.x - x, target.y - y) || 1
 
     this.dx = (target.x - x) / distance
@@ -18,6 +19,7 @@ class Bullet extends Entity {
     if (this.damage() || this.outOfRange()) this.removed = true
   }
 
+  // On décale aussi le point de départ pour garder la bonne portée.
   shift(dx, dy) {
     super.shift(dx, dy)
     this.startX += dx
@@ -39,11 +41,13 @@ class Bullet extends Entity {
     return Math.hypot(e.x - this.x, e.y - this.y) < (this.size + e.size) / 2
   }
 
+  // On vérifie si le projectile touche un ennemi encore en vie.
   damage() {
     const victim = entities.find(e => e instanceof Enemy && !e.removed && this.touches(e))
 
     if (!victim) return false
 
+    // On gagne des pièces seulement si l'ennemi est tué.
     if (victim.takeDamage(this.power)) {
       coins.add(Math.ceil(20 * Math.pow(1.05, waves.number - 1)))
     }
@@ -51,7 +55,7 @@ class Bullet extends Entity {
     return true
   }
 
-  // Un projectile disparaît après sa portée ou hors du terrain.
+  // Le tir disparaît s'il va trop loin ou sort de l'écran.
   outOfRange() {
     const distance = Math.hypot(this.x - this.startX, this.y - this.startY)
 

@@ -1,4 +1,5 @@
 class Townhall extends Defender {
+  // Les PV actuels et maximum restent privés.
   #pv
   #maxHp
 
@@ -18,6 +19,7 @@ class Townhall extends Defender {
     this.lastShot = tick
   }
 
+  // On peut lire les PV sans pouvoir les modifier directement.
   get hp() {
     return this.#pv
   }
@@ -44,6 +46,7 @@ class Townhall extends Defender {
     return TOWNHALL_UPGRADE_COST[this.upgradeLevel]
   }
 
+  // On vérifie le prix et le niveau avant de lancer une amélioration.
   tryUpgrade() {
     const cost = this.upgradeCost
 
@@ -53,6 +56,7 @@ class Townhall extends Defender {
     const oldLevel = this.upgradeLevel
     const oldMax = this.#maxHp
 
+    // Chaque niveau ajoute 100 PV et améliore les bonus.
     this.upgradeLevel++
     this.#maxHp += 100
     this.#pv = Math.min(this.#maxHp, this.#pv + 100)
@@ -78,6 +82,7 @@ class Townhall extends Defender {
     return true
   }
 
+  // La couleur passe progressivement du bleu au vert (aide de l'IA pour le calcul).
   levelColor() {
     const blue = [18, 98, 218]
     const green = [46, 204, 113]
@@ -88,6 +93,7 @@ class Townhall extends Defender {
     return `rgb(${c[0]}, ${c[1]}, ${c[2]})`
   }
 
+  // On récupère des PV à intervalles réguliers selon le niveau.
   update() {
     if (this.regenTicks > 0 && this.#pv < this.#maxHp && tick % this.regenTicks === 0) {
       this.#pv = Math.min(this.#maxHp, this.#pv + 1)
@@ -106,6 +112,7 @@ class Townhall extends Defender {
     if (this.#pv > 0) {
       q5.noStroke()
       q5.fill(this.color)
+      // La racine carrée permet d'avoir une surface proportionnelle aux PV (aide de l'IA).
       this.polygon(this.sides, radius * Math.sqrt(this.#pv / this.#maxHp))
     }
 
@@ -113,10 +120,11 @@ class Townhall extends Defender {
   }
 
   damage(amount) {
-    // On ignore les dégâts négatifs ou invalides.
+    // On refuse les valeurs de dégâts invalides.
     if (!Number.isFinite(amount) || amount <= 0) return
     this.#pv = Math.max(0, this.#pv - amount)
 
+    // La partie se termine quand il ne reste plus de PV.
     if (this.#pv === 0) {
       gameState = "gameover"
       draggingTower = null

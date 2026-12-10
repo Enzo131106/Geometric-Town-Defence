@@ -1,3 +1,4 @@
+// Classe de base pour les objets du jeu. L'IA nous a aidés à comprendre l'héritage.
 class Entity {
   constructor(x, y, size, color) {
     this.x = x
@@ -15,6 +16,7 @@ class Entity {
     q5.square(this.x, this.y, this.size, this.rounded)
   }
 
+  // Calcul des sommets du polygone avec la trigonométrie (aide de l'IA).
   polygon(sides, radius) {
     q5.beginShape()
 
@@ -26,7 +28,7 @@ class Entity {
     q5.endShape(q5.CLOSE)
   }
 
-  // Chaque entité peut être mise à jour et déplacée par le sketch.
+  // Méthode commune que les classes filles peuvent redéfinir.
   update() {}
 
   shift(dx, dy) {
